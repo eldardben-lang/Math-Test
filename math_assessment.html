@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>5th Grade Math — End of Month Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(150deg,#0a0a1a,#12082e 50%,#0a1a0a);min-height:100vh;color:#fff;overflow-x:hidden}
+.root{position:relative;min-height:100vh;overflow:hidden}
+.deco{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.slide{position:relative;z-index:1;display:none;flex-direction:column;padding:20px 24px 12px;min-height:100vh;animation:sIn .4s cubic-bezier(.34,1.5,.64,1)}
+.slide.on{display:flex}
+@keyframes sIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.badge{font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;padding:5px 13px;border-radius:20px;color:#fff}
+.ctr{font-size:12px;color:rgba(255,255,255,.55);font-weight:700}
+.stitle{font-family:'Fredoka One',sans-serif;font-size:28px;line-height:1.1;margin-bottom:3px;background:linear-gradient(135deg,#f5c475,#ed93b1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ssub{font-size:12px;color:rgba(255,255,255,.55);font-weight:600;margin-bottom:10px}
+.full{flex:1;display:flex;flex-direction:column;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+.clbl{font-size:9px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px;opacity:.65}
+.ctxt{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65;font-weight:600}
+.navs{display:flex;gap:9px;justify-content:center;margin-top:12px}
+.nb{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:8px 20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:#fff;cursor:pointer;transition:all .2s}
+.nb:hover{background:rgba(245,196,117,.2);border-color:#f5c475}
+.nb.pri{border-color:transparent}
+.nb.pri:hover{transform:scale(1.04)}
+.big-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.big-title{font-family:'Fredoka One',sans-serif;font-size:36px;line-height:1.05;background:linear-gradient(135deg,#f5c475,#ed93b1 50%,#7f77dd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fu .6s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.big-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:700;max-width:360px;animation:fu .6s .1s ease both;opacity:0;animation-fill-mode:both}
+.tpill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:50px;padding:8px 17px;font-size:13px;font-weight:700;animation:fu .6s .22s ease both;opacity:0;animation-fill-mode:both}
+.mrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fu .6s .32s ease both;opacity:0;animation-fill-mode:both}
+.meta{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:rgba(255,255,255,.55)}
+.mdot{width:7px;height:7px;border-radius:50%}
+.sbtn{border:none;border-radius:50px;padding:12px 32px;font-family:'Fredoka One',sans-serif;font-size:18px;cursor:pointer;transition:transform .18s;color:#fff}
+.sbtn:hover{transform:scale(1.04)}
+.prog-bar-outer{background:rgba(255,255,255,.1);border-radius:6px;height:8px;overflow:hidden;flex:1}
+.prog-bar-inner{height:100%;border-radius:6px;background:linear-gradient(90deg,#7f77dd,#5dcaa5);transition:width .5s}
+.q-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.q-topic{font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+.q-text{font-family:'Fredoka One',sans-serif;font-size:16px;line-height:1.35;margin-bottom:12px;color:#fff;white-space:pre-line}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qbtn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.13);border-radius:12px;padding:11px 8px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:#fff;cursor:pointer;text-align:center;transition:all .18s;width:100%}
+.qbtn:hover{background:rgba(255,255,255,.14)}
+.qbtn.correct{background:rgba(29,158,117,.22);border-color:#1d9e75;color:#5dcaa5}
+.qbtn.wrong{background:rgba(226,75,74,.18);border-color:#e24b4a;color:#f09595}
+.qfb{font-size:12px;font-weight:800;margin-top:8px;min-height:20px;text-align:center}
+.result-ring{width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid;flex-shrink:0}
+.topic-result{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:7px}
+.mini-bar-outer{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.mini-bar-inner{height:100%;border-radius:4px;transition:width .6s}
+.section-chip{display:inline-flex;align-items:center;gap:6px;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:800;margin-bottom:8px}
+.eq-badge{display:inline-flex;align-items:center;gap:5px;border-radius:50px;padding:4px 12px;font-size:12px;font-weight:800;margin:2px}
+</style>
+</head>
+<body>
+<div class="root">
+<div class="deco" style="width:280px;height:280px;background:rgba(127,119,221,.07);top:-60px;right:-60px"></div>
+<div class="deco" style="width:200px;height:200px;background:rgba(29,158,117,.06);bottom:60px;left:-50px"></div>
+<div class="deco" style="width:140px;height:140px;background:rgba(245,196,117,.05);top:40%;right:10px"></div>
+
+<!-- SLIDE 0: COVER -->
+<div class="slide on" id="sl-0">
+  <div class="topbar">
+    <span class="badge" style="background:linear-gradient(135deg,#533489,#26215c)">5th Grade Math</span>
+    <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:700">End of Month</span>
+  </div>
+  <div class="big-wrap">
+    <div style="animation:fu .5s ease both;font-size:52px">📝</div>
+    <div class="big-title">End of Month Assessment</div>
+    <div class="big-sub">20 questions across all 3 math topics you've studied this month. Take your time — you've got this!</div>
+    <div class="tpill">
+      <div style="width:28px;height:28px;background:linear-gradient(135deg,#533489,#26215c);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">🎓</div>
+      Show everything you've learned this month!
+    </div>
+    <div class="mrow">
+      <div class="meta"><div class="mdot" style="background:#5dcaa5"></div>Fractions</div>
+      <div class="meta"><div class="mdot" style="background:#7f77dd"></div>Equivalent Fractions</div>
+      <div class="meta"><div class="mdot" style="background:#ef9f27"></div>Area of Shapes</div>
+      <div class="meta"><div class="mdot" style="background:#ed93b1"></div>20 questions</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;animation:fu .6s .34s ease both;opacity:0;animation-fill-mode:both">
+      <div class="card" style="text-align:center;padding:10px 16px"><div style="font-family:'Fredoka One',sans-serif;font-size:20px;color:#5dcaa5">7</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:700">Fractions</div></div>
+      <div class="card" style="text-align:center;padding:10px 16px"><div style="font-family:'Fredoka One',sans-serif;font-size:20px;color:#7f77dd">7</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:700">Equiv. Fractions</div></div>
+      <div class="card" style="text-align:center;padding:10px 16px"><div style="font-family:'Fredoka One',sans-serif;font-size:20px;color:#ef9f27">6</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:700">Area of Shapes</div></div>
+    </div>
+    <button class="sbtn" style="background:linear-gradient(135deg,#f5c475,#854f0b);color:#1a0800;animation:fu .6s .5s ease both;opacity:0;animation-fill-mode:both" onclick="startAssessment()">Start Assessment →</button>
+  </div>
+</div>
+
+<!-- SLIDE 1: QUESTIONS -->
+<div class="slide" id="sl-1">
+  <div class="topbar">
+    <span class="badge" id="qTopicBadge" style="background:#533489">Fractions</span>
+    <span class="ctr" id="qCtr">1 / 20</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <div class="prog-bar-outer"><div class="prog-bar-inner" id="progBar" style="width:5%"></div></div>
+    <span style="font-size:12px;font-weight:800;color:rgba(255,255,255,.55)" id="progPct">0%</span>
+  </div>
+  <div id="qSection" style="margin-bottom:6px"></div>
+  <div class="q-card">
+    <div>
+      <div class="q-topic" id="qTopicLabel"></div>
+      <div id="qVisual" style="margin-bottom:8px;display:flex;justify-content:center"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="qfb" id="qFb"></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;margin-top:10px">
+    <button class="nb pri" id="nextBtn" onclick="nextQuestion()" style="display:none;background:linear-gradient(135deg,#533489,#26215c)">Next Question →</button>
+  </div>
+</div>
+
+<!-- SLIDE 2: RESULTS -->
+<div class="slide" id="sl-2">
+  <div class="topbar">
+    <span class="badge" style="background:linear-gradient(135deg,#1d9e75,#085041)">Results</span>
+    <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:700">End of Month Assessment</span>
+  </div>
+  <div class="stitle">Your Results!</div>
+  <div class="full">
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div class="result-ring" id="scoreRing">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:30px" id="scoreNum">—</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.55);font-weight:700">out of 20</div>
+      </div>
+      <div style="flex:1;min-width:160px">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:20px;margin-bottom:4px" id="gradeLabel">—</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:700;line-height:1.6" id="gradeMsg"></div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;opacity:.6;margin-bottom:8px">Topic breakdown</div>
+      <div id="topicBreakdown"></div>
+    </div>
+    <div class="g2" style="flex:none">
+      <div class="card" style="border-left:3px solid #1d9e75;border-radius:0 12px 12px 0">
+        <div class="clbl" style="color:#1d9e75">Strengths</div>
+        <div id="strengthsList" class="ctxt"></div>
+      </div>
+      <div class="card" style="border-left:3px solid #e24b4a;border-radius:0 12px 12px 0">
+        <div class="clbl" style="color:#e24b4a">Keep practising</div>
+        <div id="practiseList" class="ctxt"></div>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="nb" onclick="go(3)" style="font-size:12px">Review my answers →</button></div>
+  </div>
+  <div class="navs"><button class="sbtn" style="background:linear-gradient(135deg,#533489,#26215c);font-size:14px;padding:10px 26px" onclick="retakeAssessment()">Retake Assessment 🔄</button></div>
+</div>
+
+<!-- SLIDE 3: REVIEW -->
+<div class="slide" id="sl-3">
+  <div class="topbar">
+    <span class="badge" style="background:#533489">Answer Review</span>
+    <span class="ctr">All 20 questions</span>
+  </div>
+  <div class="stitle">Review Your Answers</div>
+  <div class="ssub">Green = correct · Red = incorrect · Explanation for each question</div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:8px;max-height:68vh;overflow-y:auto;padding-right:4px" id="reviewList"></div>
+  <div class="navs">
+    <button class="nb" onclick="go(2)">← Back to results</button>
+    <button class="nb pri" style="background:linear-gradient(135deg,#533489,#26215c)" onclick="retakeAssessment()">Retake 🔄</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const TOPICS={
+  fractions:{label:'Fractions',col:'#5dcaa5',badgeBg:'#0f6e56'},
+  equiv:{label:'Equivalent Fractions',col:'#7f77dd',badgeBg:'#533489'},
+  area:{label:'Area of Shapes',col:'#ef9f27',badgeBg:'#854f0b'},
+};
+
+const ALL_Q=[
+  {id:0,topic:'fractions',text:'What is the denominator in the fraction ¾?',opts:['3','4','7','1'],ans:1,explain:'The denominator is the bottom number of a fraction. In ¾, the bottom number is 4.'},
+  {id:1,topic:'fractions',text:'Which fraction is BIGGER: ⅔ or ¾?',opts:['⅔ is bigger','¾ is bigger','They are equal','Cannot tell'],ans:1,explain:'¾ = 0.75 and ⅔ ≈ 0.667. To check, cross-multiply: 3×3=9 vs 2×4=8 — so ¾ is bigger.'},
+  {id:2,topic:'fractions',text:'What type of fraction is 7/4?',opts:['Proper fraction','Mixed number','Improper fraction','Equivalent fraction'],ans:2,explain:'An improper fraction has a numerator (top) bigger than the denominator (bottom). Since 7 > 4, this is an improper fraction.',vis:'fracTypes'},
+  {id:3,topic:'fractions',text:'What is ⅓ + ⅓?',opts:['⅙','1/6','⅔','2/9'],ans:2,explain:'Same denominator — just add the tops! 1+1=2, keep the 3. Answer: ⅔ (two thirds).'},
+  {id:4,topic:'fractions',text:'Convert 2¾ to an improper fraction.',opts:['9/4','11/4','8/4','7/4'],ans:1,explain:'Multiply whole number × denominator, then add numerator: 2×4=8, 8+3=11. Answer: 11/4.'},
+  {id:5,topic:'fractions',text:'What is ⅝ − ⅜?',opts:['2/8','1/4','2/3','3/5'],ans:0,explain:'Same denominator — subtract the tops! 5−3=2, keep the 8. Answer: 2/8 (which simplifies to 1/4).'},
+  {id:6,topic:'fractions',text:'Which fraction is closest to 1 whole?',opts:['2/5','7/10','3/8','1/4'],ans:1,explain:'As decimals: 2/5=0.4, 7/10=0.7, 3/8=0.375, 1/4=0.25. The closest to 1 is 7/10.'},
+  {id:7,topic:'equiv',text:'Which fraction is equivalent to ½?',opts:['1/3','3/8','4/8','2/3'],ans:2,explain:'½ × 4/4 = 4/8. Both top and bottom were multiplied by 4, so 4/8 = ½.',vis:'barCompare'},
+  {id:8,topic:'equiv',text:'Which fraction is equivalent to 2/4?',opts:['3/4','1/3','1/2','3/8'],ans:2,explain:'Divide both parts of 2/4 by 2: 2÷2=1, 4÷2=2. Answer: 1/2.'},
+  {id:9,topic:'equiv',text:'To make 1/3 equivalent to ?/9, what is the missing number?',opts:['2','4','3','6'],ans:2,explain:'1/3 × 3/3 = 3/9. Multiply both parts by 3 to get the equivalent fraction.'},
+  {id:10,topic:'equiv',text:'Which two fractions are NOT equivalent?',opts:['1/2 and 2/4','1/3 and 2/6','2/3 and 3/4','3/6 and 1/2'],ans:2,explain:'2/3 ≈ 0.667 and 3/4 = 0.75 — these are different values, so they are NOT equivalent.'},
+  {id:11,topic:'equiv',text:'Simplify 6/12 to its simplest form.',opts:['3/6','2/4','1/2','4/8'],ans:2,explain:'Divide both parts by 6 (the GCF): 6÷6=1, 12÷6=2. Simplest form is 1/2.'},
+  {id:12,topic:'equiv',text:'To find an equivalent of 2/5, you multiply both parts by 3. What do you get?',opts:['4/8','5/10','6/15','6/10'],ans:2,explain:'2×3=6 and 5×3=15. So 2/5 × 3/3 = 6/15. Both are equivalent fractions.'},
+  {id:13,topic:'equiv',text:'Which is the correct family of equivalent fractions for 1/4?',opts:['2/6, 3/9, 4/12','2/8, 3/12, 4/16','2/5, 3/6, 4/7','1/8, 1/12, 1/16'],ans:1,explain:'Multiply 1/4 by 2/2=2/8, by 3/3=3/12, by 4/4=4/16. All are equivalent to 1/4.'},
+  {id:14,topic:'area',text:'A square has a side length of 9 cm.\nWhat is its area?',opts:['18 cm²','36 cm²','81 cm²','45 cm²'],ans:2,explain:'Area of a square = side × side = 9 × 9 = 81 cm².',vis:'square9'},
+  {id:15,topic:'area',text:'A rectangle is 12 cm long and 5 cm wide.\nWhat is its area?',opts:['34 cm²','60 cm²','17 cm²','72 cm²'],ans:1,explain:'Area of a rectangle = length × width = 12 × 5 = 60 cm².',vis:'rect125'},
+  {id:16,topic:'area',text:'A triangle has a base of 10 cm and a height of 8 cm.\nWhat is its area?',opts:['80 cm²','18 cm²','40 cm²','20 cm²'],ans:2,explain:'Area of a triangle = ½ × base × height = ½ × 10 × 8 = 40 cm².',vis:'tri108'},
+  {id:17,topic:'area',text:'A square room is 7 m × 7 m. Each floor tile covers 1 m². How many tiles are needed?',opts:['28','14','49','56'],ans:2,explain:'Area = 7 × 7 = 49 m². Each tile covers 1 m², so you need exactly 49 tiles.'},
+  {id:18,topic:'area',text:'Which shape has the LARGEST area?\n• Square: side = 6 cm\n• Rectangle: 8 cm × 4 cm\n• Triangle: base 10 cm, height 8 cm',opts:['Square (36 cm²)','Rectangle (32 cm²)','Triangle (40 cm²)','They are all equal'],ans:2,explain:'Square: 6×6=36 cm². Rectangle: 8×4=32 cm². Triangle: ½×10×8=40 cm². The triangle wins!',vis:'threeShapes'},
+  {id:19,topic:'area',text:'A triangle has the same base and height as a rectangle. How does the triangle\'s area compare to the rectangle?',opts:['Same area','Twice as big','Exactly half','Three times smaller'],ans:2,explain:'Triangle = ½×b×h, Rectangle = b×h. The triangle is always exactly HALF of the surrounding rectangle.'},
+];
+
+let qIdx=0,answers=[],answered=false;
+
+function go(n){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sl-'+n).classList.add('on');
+}
+
+function startAssessment(){qIdx=0;answers=[];renderQ();go(1);}
+function retakeAssessment(){qIdx=0;answers=[];renderQ();go(1);}
+
+function renderQ(){
+  if(qIdx>=ALL_Q.length){showResults();return;}
+  const q=ALL_Q[qIdx];
+  answered=false;
+  const pct=Math.round((qIdx/ALL_Q.length)*100);
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('qCtr').textContent=(qIdx+1)+' / '+ALL_Q.length;
+  const t=TOPICS[q.topic];
+  const badge=document.getElementById('qTopicBadge');
+  badge.textContent=t.label;badge.style.background=t.badgeBg;
+  const sec=document.getElementById('qSection');
+  if(qIdx===0||ALL_Q[qIdx-1].topic!==q.topic){
+    const names={fractions:'Section 1: Fractions — Questions 1–7',equiv:'Section 2: Equivalent Fractions — Questions 8–14',area:'Section 3: Area of Shapes — Questions 15–20'};
+    sec.innerHTML=`<div style="display:inline-flex;align-items:center;gap:6px;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:800;margin-bottom:8px;background:${t.col}20;border:1px solid ${t.col}44;color:${t.col}"><span style="width:8px;height:8px;border-radius:50%;background:${t.col};display:inline-block"></span>${names[q.topic]}</div>`;
+  } else sec.innerHTML='';
+  document.getElementById('qTopicLabel').textContent=t.label;
+  document.getElementById('qTopicLabel').style.color=t.col;
+  const vis=document.getElementById('qVisual');
+  vis.innerHTML=q.vis?makeVis(q.vis):'';
+  document.getElementById('qText').textContent=q.text;
+  document.getElementById('qFb').textContent='';
+  document.getElementById('nextBtn').style.display='none';
+  const optsEl=document.getElementById('qOpts');optsEl.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='qbtn';b.textContent=o;
+    b.onclick=()=>answerQ(i,b);optsEl.appendChild(b);
+  });
+}
+
+function answerQ(i,btn){
+  if(answered)return;answered=true;
+  const q=ALL_Q[qIdx];const correct=i===q.ans;
+  answers.push({qid:qIdx,chosen:i,correct});
+  document.querySelectorAll('.qbtn')[q.ans].classList.add('correct');
+  const fb=document.getElementById('qFb');
+  if(correct){fb.textContent='⭐ Correct!';fb.style.color='#5dcaa5';}
+  else{btn.classList.add('wrong');fb.textContent='❌ '+q.explain.split('.')[0]+'.';fb.style.color='#f09595';}
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+function nextQuestion(){qIdx++;if(qIdx>=ALL_Q.length)showResults();else renderQ();}
+
+function showResults(){
+  go(2);
+  const total=answers.filter(a=>a.correct).length;
+  const pct=Math.round((total/ALL_Q.length)*100);
+  const ringCol=pct>=80?'#1d9e75':pct>=60?'#ef9f27':'#e24b4a';
+  const ring=document.getElementById('scoreRing');
+  ring.style.borderColor=ringCol;
+  document.getElementById('scoreNum').textContent=total;
+  document.getElementById('scoreNum').style.color=ringCol;
+  let grade,msg;
+  if(pct>=90){grade='Outstanding! 🌟';msg='Exceptional work! You have a superb grasp of fractions and area of shapes. Keep it up!';}
+  else if(pct>=80){grade='Excellent! 🎉';msg='Great job! You clearly understand most topics well. A tiny bit more practice will make you perfect!';}
+  else if(pct>=70){grade='Good work! 👍';msg='Solid effort! You know your stuff. Review the topics below where you dropped marks.';}
+  else if(pct>=60){grade='Keep going! 💪';msg='You\'re making progress! Review the topics highlighted and practise a bit more.';}
+  else{grade='More practice needed 📚';msg='Don\'t worry — review your lesson slides for the topics below and try again. You\'ve got this!';}
+  document.getElementById('gradeLabel').textContent=grade;
+  document.getElementById('gradeMsg').textContent=msg;
+  const stats={};Object.keys(TOPICS).forEach(k=>{stats[k]={correct:0,total:0};});
+  ALL_Q.forEach((q,i)=>{stats[q.topic].total++;if(answers[i]&&answers[i].correct)stats[q.topic].correct++;});
+  const breakdown=document.getElementById('topicBreakdown');breakdown.innerHTML='';
+  Object.entries(stats).forEach(([k,v])=>{
+    const t=TOPICS[k];const tp=Math.round((v.correct/v.total)*100);
+    breakdown.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:7px">
+      <span style="width:9px;height:9px;border-radius:50%;background:${t.col};flex-shrink:0;display:inline-block"></span>
+      <span style="font-size:12px;font-weight:800;min-width:130px;color:${t.col}">${t.label}</span>
+      <div style="flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden"><div style="width:${tp}%;height:100%;border-radius:4px;background:${t.col};transition:width .6s"></div></div>
+      <span style="font-size:12px;font-weight:800;min-width:38px;text-align:right;color:${t.col}">${v.correct}/${v.total}</span>
+    </div>`;
+  });
+  const strengths=[],needWork=[];
+  Object.entries(stats).forEach(([k,v])=>{const tp=(v.correct/v.total)*100;if(tp>=70)strengths.push(TOPICS[k].label);else needWork.push(TOPICS[k].label);});
+  document.getElementById('strengthsList').innerHTML=strengths.length?strengths.map(s=>`<div style="margin-bottom:3px">✓ ${s}</div>`).join(''):'<div style="color:rgba(255,255,255,.4)">Keep practising all topics!</div>';
+  document.getElementById('practiseList').innerHTML=needWork.length?needWork.map(s=>`<div style="margin-bottom:3px">→ ${s}</div>`).join(''):'<div style="color:rgba(255,255,255,.4)">Nothing — you nailed it all!</div>';
+  buildReview();
+}
+
+function buildReview(){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  ALL_Q.forEach((q,i)=>{
+    const ans=answers[i];const correct=ans&&ans.correct;const t=TOPICS[q.topic];
+    list.innerHTML+=`<div style="background:${correct?'rgba(29,158,117,.1)':'rgba(226,75,74,.1)'};border:1px solid ${correct?'rgba(29,158,117,.35)':'rgba(226,75,74,.35)'};border-radius:12px;padding:10px 13px;flex:none">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <span style="font-size:14px">${correct?'✅':'❌'}</span>
+        <span style="font-size:10px;font-weight:900;color:${t.col};letter-spacing:1px;text-transform:uppercase">${t.label}</span>
+        <span style="font-size:11px;color:rgba(255,255,255,.4);font-weight:700;margin-left:auto">Q${i+1}</span>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:5px;color:#fff;white-space:pre-line">${q.text}</div>
+      ${!correct?`<div style="font-size:11px;color:#5dcaa5;font-weight:700;margin-bottom:3px">Correct answer: ${q.opts[q.ans]}</div>`:''}
+      <div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600;line-height:1.5">${q.explain}</div>
+    </div>`;
+  });
+}
+
+function makeVis(type){
+  if(type==='square9')return`<svg width="110" height="76" viewBox="0 0 110 76"><rect x="10" y="4" width="66" height="66" rx="2" fill="rgba(239,159,39,.22)" stroke="#ef9f27" stroke-width="1.5"/><text x="43" y="75" font-family="Fredoka One" font-size="11" fill="#ef9f27" text-anchor="middle">9 cm</text><text x="4" y="40" font-family="Fredoka One" font-size="11" fill="#ef9f27" text-anchor="middle" transform="rotate(-90,4,40)">9 cm</text></svg>`;
+  if(type==='rect125')return`<svg width="160" height="72" viewBox="0 0 160 72"><rect x="8" y="14" width="140" height="44" rx="2" fill="rgba(216,90,48,.22)" stroke="#d85a30" stroke-width="1.5"/><text x="78" y="69" font-family="Fredoka One" font-size="11" fill="#d85a30" text-anchor="middle">12 cm</text><text x="4" y="38" font-family="Fredoka One" font-size="11" fill="#ef9f27" text-anchor="middle" transform="rotate(-90,4,38)">5 cm</text></svg>`;
+  if(type==='tri108')return`<svg width="160" height="84" viewBox="0 0 160 84"><polygon points="80,6 148,76 12,76" fill="rgba(29,158,117,.22)" stroke="#1d9e75" stroke-width="1.5"/><line x1="80" y1="6" x2="80" y2="76" stroke="#5dcaa5" stroke-width="1.2" stroke-dasharray="4,3"/><text x="80" y="82" font-family="Fredoka One" font-size="10" fill="#1d9e75" text-anchor="middle">base = 10 cm</text><text x="90" y="46" font-family="Fredoka One" font-size="10" fill="#5dcaa5">h=8</text></svg>`;
+  if(type==='threeShapes')return`<svg width="280" height="76" viewBox="0 0 280 76"><rect x="4" y="10" width="56" height="56" rx="2" fill="rgba(239,159,39,.22)" stroke="#ef9f27" stroke-width="1.5"/><text x="32" y="74" font-family="Fredoka One" font-size="9" fill="#ef9f27" text-anchor="middle">s=6cm</text><rect x="94" y="18" width="80" height="44" rx="2" fill="rgba(127,119,221,.22)" stroke="#7f77dd" stroke-width="1.5"/><text x="134" y="74" font-family="Fredoka One" font-size="9" fill="#7f77dd" text-anchor="middle">8×4 cm</text><polygon points="222,8 264,66 180,66" fill="rgba(29,158,117,.22)" stroke="#1d9e75" stroke-width="1.5"/><text x="222" y="74" font-family="Fredoka One" font-size="9" fill="#1d9e75" text-anchor="middle">b=10 h=8</text></svg>`;
+  if(type==='barCompare')return`<svg viewBox="0 0 280 86" width="280" style="max-height:86px">${[{n:2,s:1,c:'#7f77dd',l:'1/2'},{n:4,s:2,c:'#5dcaa5',l:'2/4'},{n:8,s:4,c:'#f5c475',l:'4/8'}].map((b,i)=>{const y=8+i*24,w=220,sw=Math.floor(w/b.n);let r=`<text x="0" y="${y+15}" font-family="Fredoka One" font-size="10" fill="${b.c}">${b.l}</text>`;for(let j=0;j<b.n;j++)r+=`<rect x="${32+j*sw}" y="${y}" width="${sw-1}" height="18" rx="2" fill="${j<b.s?b.c:'rgba(255,255,255,.08)'}" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>`;return r;}).join('')}</svg>`;
+  if(type==='fracTypes')return`<svg viewBox="0 0 260 40" width="260" style="max-height:40px"><rect x="4" y="4" width="72" height="32" rx="6" fill="rgba(127,119,221,.18)" stroke="#7f77dd" stroke-width="1"/><text x="40" y="16" font-family="Fredoka One" font-size="11" fill="#afa9ec" text-anchor="middle">3/8</text><text x="40" y="32" font-family="Fredoka One" font-size="9" fill="rgba(127,119,221,.6)" text-anchor="middle">proper</text><rect x="92" y="4" width="72" height="32" rx="6" fill="rgba(245,196,117,.18)" stroke="#f5c475" stroke-width="1"/><text x="128" y="16" font-family="Fredoka One" font-size="11" fill="#f5c475" text-anchor="middle">7/4</text><text x="128" y="32" font-family="Fredoka One" font-size="9" fill="rgba(245,196,117,.6)" text-anchor="middle">improper</text><rect x="180" y="4" width="76" height="32" rx="6" fill="rgba(29,158,117,.18)" stroke="#1d9e75" stroke-width="1"/><text x="218" y="16" font-family="Fredoka One" font-size="11" fill="#5dcaa5" text-anchor="middle">2 ¾</text><text x="218" y="32" font-family="Fredoka One" font-size="9" fill="rgba(29,158,117,.6)" text-anchor="middle">mixed</text></svg>`;
+  return '';
+}
+</script>
+</body>
+</html>
